@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Styling Course</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: #f4f7f9;
+            color: #333;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #2b6cb0;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header .btn {
+            background: #fff;
+            color: #2b6cb0;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .course-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .course-card h2 {
+            color: #2b6cb0;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-learn {
+            display: inline-block;
+            background: #2b6cb0;
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .download-btn {
+            background: #ffcc00;
+            color: #2b6cb0;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .lesson-content {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0f4f8;
+            border-radius: 8px;
+        }
+
+        .lesson-content h3 {
+            color: #2b6cb0;
+            margin-top: 1rem;
+        }
+
+        .lesson-content p,
+        .lesson-content li {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .lesson-content code {
+            background: #e2e8f0;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #e2e8f0;
+            padding: 8px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h1>CSS Styling Course</h1>
+        <a href="dashboard.html" class="btn">Back to Dashboard</a>
+    </header>
+
+    <main>
+        <div class="course-card">
+            <h2>CSS Styling</h2>
+            <p>Learn how to style your websites with CSS. This course covers all essential topics for beginners.</p>
+            <button class="btn-learn" id="startLesson">Start Learning</button>
+            <button class="download-btn" onclick="downloadPDF('lessonContent', 'CSS_Lessons.pdf')">Download PDF</button>
+
+            <div id="lessonContent" class="lesson-content">
+                <h3>Lesson 1: Introduction to CSS</h3>
+                <p>CSS (Cascading Style Sheets) is used to style and layout HTML elements.</p>
+                <ul>
+                    <li>CSS can control colors, fonts, spacing, and layout.</li>
+                    <li>CSS can be inline, internal, or external.</li>
+                </ul>
+
+                <h3>Lesson 2: Selectors</h3>
+                <ul>
+                    <li>Element Selector: <code>p { color: blue; }</code></li>
+                    <li>Class Selector: <code>.className { font-size: 16px; }</code></li>
+                    <li>ID Selector: <code>#idName { margin: 10px; }</code></li>
+                    <li>Universal Selector: <code>* { box-sizing: border-box; }</code></li>
+                </ul>
+
+                <h3>Lesson 3: Colors and Fonts</h3>
+                <ul>
+                    <li>Color can be defined by name, HEX, RGB, or HSL.</li>
+                    <li>Fonts: <code>font-family</code>, <code>font-size</code>, <code>font-weight</code></li>
+                    <li>Example: <code>p { color: #333; font-family: Arial; }</code></li>
+                </ul>
+
+                <h3>Lesson 4: Box Model</h3>
+                <ul>
+                    <li>Every element has: <code>content, padding, border, margin</code></li>
+                    <li>Example: <code>div { padding: 10px; border: 2px solid black; margin: 5px; }</code></li>
+                </ul>
+
+                <h3>Lesson 5: Layout Techniques</h3>
+                <ul>
+                    <li>Display: <code>block, inline, inline-block, none</code></li>
+                    <li>Position: <code>static, relative, absolute, fixed, sticky</code></li>
+                    <li>Float and Clear</li>
+                </ul>
+
+                <h3>Lesson 6: Flexbox</h3>
+                <ul>
+                    <li>Flex container: <code>display: flex;</code></li>
+                    <li>Align items: <code>justify-content, align-items</code></li>
+                    <li>Example:
+                        <pre>
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+                        </pre>
+                    </li>
+                </ul>
+
+                <h3>Lesson 7: CSS Grid</h3>
+                <ul>
+                    <li>Define grid container: <code>display: grid;</code></li>
+                    <li>Set columns/rows: <code>grid-template-columns: repeat(3, 1fr);</code></li>
+                    <li>Example:
+                        <pre>
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+                        </pre>
+                    </li>
+                </ul>
+
+                <h3>Lesson 8: Transitions and Animations</h3>
+                <ul>
+                    <li>Transitions: <code>transition: all 0.3s ease;</code></li>
+                    <li>Hover effects: <code>button:hover { background-color: blue; }</code></li>
+                    <li>Animations: <code>@keyframes</code> and <code>animation</code> properties</li>
+                </ul>
+
+                <h3>Lesson 9: Pseudo-classes and Pseudo-elements</h3>
+                <ul>
+                    <li>Pseudo-classes: <code>:hover, :focus, :nth-child()</code></li>
+                    <li>Pseudo-elements: <code>::before, ::after</code></li>
+                </ul>
+
+                <h3>Lesson 10: Best Practices</h3>
+                <ul>
+                    <li>Keep CSS modular and maintainable.</li>
+                    <li>Use classes instead of IDs for styling.</li>
+                    <li>Organize stylesheets logically.</li>
+                    <li>Validate CSS using online tools.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const startBtn = document.getElementById("startLesson");
+        const lessonContent = document.getElementById("lessonContent");
+
+        startBtn.addEventListener("click", () => {
+            const isVisible = lessonContent.style.display === "block";
+            lessonContent.style.display = isVisible ? "none" : "block";
+            startBtn.textContent = isVisible ? "Start Learning" : "Hide Lessons";
+            if (!isVisible) {
+                lessonContent.scrollIntoView({ behavior: "smooth" });
+            }
+        });
+
+        function downloadPDF(id, filename) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const content = document.getElementById(id).innerText;
+            const lines = doc.splitTextToSize(content, 180);
+            doc.text(lines, 10, 10);
+            doc.save(filename);
+        }
+    </script>
+</body>
+
+</html>
